@@ -5,17 +5,18 @@ import { cn } from "@/src/lib/utils";
 type ButtonLinkProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "accent" | "ghost";
   className?: string;
 };
 
 const styles = {
   primary:
-    "bg-blue-600 text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700",
+    "bg-brand text-white shadow-lg shadow-brand/25 hover:bg-brand-dark",
   secondary:
-    "border border-blue-200 bg-white text-blue-700 hover:border-blue-300 hover:bg-blue-50",
-  ghost:
-    "bg-transparent text-slate-700 hover:bg-white/70",
+    "border border-border bg-white text-brand hover:border-brand/40 hover:bg-brand-light",
+  accent:
+    "bg-accent text-white shadow-lg shadow-accent/25 hover:bg-accent-dark",
+  ghost: "bg-transparent text-ink hover:bg-white/70",
 };
 
 export function ButtonLink({

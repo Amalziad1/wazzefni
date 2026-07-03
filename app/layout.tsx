@@ -13,8 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Wazzefni",
-  description: "Arabic-first job platform for seekers, employers, and admins.",
+  title: "وظفني | منصة التوظيف الأولى في فلسطين",
+  description:
+    "وظفني منصة عربية أولاً تربط الباحثين عن العمل بأفضل الفرص وأصحاب العمل بأفضل الكفاءات في فلسطين.",
+};
+
+export const viewport = {
+  themeColor: "#1d5db5",
 };
 
 export default function RootLayout({
@@ -26,7 +31,7 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${cairo.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${cairo.variable} ${geistMono.variable} h-full bg-background antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
