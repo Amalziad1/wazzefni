@@ -105,10 +105,14 @@ function ChoiceGroup({
             >
               <span
                 className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                  selected ? "border-brand bg-brand text-white" : "border-slate-300"
+                  selected
+                    ? "border-brand bg-brand text-white"
+                    : "border-slate-300"
                 }`}
               >
-                {selected ? <Check className="h-2.5 w-2.5" strokeWidth={3} /> : null}
+                {selected ? (
+                  <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                ) : null}
               </span>
               {option.label}
             </button>
@@ -136,7 +140,9 @@ function PreviewModal({
   skills: string[];
   onClose: () => void;
 }) {
-  const workModeLabel = workModes.find((item) => item.value === workMode)?.label;
+  const workModeLabel = workModes.find(
+    (item) => item.value === workMode,
+  )?.label;
   const jobTypeLabel = jobTypes.find((item) => item.value === jobType)?.label;
 
   return (
@@ -154,7 +160,9 @@ function PreviewModal({
         <div className="mb-6 flex items-center justify-between">
           <div>
             <p className="text-xs font-bold text-brand">معاينة الإعلان</p>
-            <h2 className="mt-1 text-xl font-extrabold">هكذا سيظهر للباحثين عن عمل</h2>
+            <h2 className="mt-1 text-xl font-extrabold">
+              هكذا سيظهر للباحثين عن عمل
+            </h2>
           </div>
           <button
             type="button"
@@ -232,7 +240,9 @@ export default function PostJobPage() {
   const [notice, setNotice] = useState("");
 
   const completion = useMemo(() => {
-    const completed = [title, city, description, workMode, jobType].filter(Boolean).length;
+    const completed = [title, city, description, workMode, jobType].filter(
+      Boolean,
+    ).length;
     return Math.round((completed / 5) * 100);
   }, [title, city, description, workMode, jobType]);
 
@@ -276,7 +286,9 @@ export default function PostJobPage() {
             </Link>
             <div>
               <p className="text-base font-black text-brand">وظفني</p>
-              <p className="hidden text-xs text-muted sm:block">لوحة صاحب العمل</p>
+              <p className="hidden text-xs text-muted sm:block">
+                لوحة صاحب العمل
+              </p>
             </div>
           </div>
 
@@ -301,9 +313,12 @@ export default function PostJobPage() {
             <Sparkles className="h-3.5 w-3.5" />
             انشر فرصتك القادمة
           </div>
-          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">إضافة وظيفة جديدة</h1>
+          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
+            إضافة وظيفة جديدة
+          </h1>
           <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
-            شارك تفاصيل الوظيفة بوضوح لتصل إلى المرشحين الأنسب. يمكنك حفظها كمسودة والعودة إليها لاحقاً.
+            شارك تفاصيل الوظيفة بوضوح لتصل إلى المرشحين الأنسب. يمكنك حفظها
+            كمسودة والعودة إليها لاحقاً.
           </p>
         </div>
 
@@ -471,7 +486,9 @@ export default function PostJobPage() {
                     <textarea
                       rows={5}
                       className={`${fieldClass} resize-y leading-7`}
-                      placeholder={"• تنفيذ المهام اليومية...\n• التعاون مع الفريق...\n• متابعة النتائج..."}
+                      placeholder={
+                        "• تنفيذ المهام اليومية...\n• التعاون مع الفريق...\n• متابعة النتائج..."
+                      }
                     />
                   </label>
 
@@ -480,7 +497,9 @@ export default function PostJobPage() {
                     <textarea
                       rows={5}
                       className={`${fieldClass} resize-y leading-7`}
-                      placeholder={"• خبرة عملية في...\n• شهادة في...\n• إجادة..."}
+                      placeholder={
+                        "• خبرة عملية في...\n• شهادة في...\n• إجادة..."
+                      }
                     />
                   </label>
 
@@ -499,7 +518,9 @@ export default function PostJobPage() {
                             <button
                               type="button"
                               onClick={() =>
-                                setSkills((current) => current.filter((item) => item !== skill))
+                                setSkills((current) =>
+                                  current.filter((item) => item !== skill),
+                                )
                               }
                               className="rounded-full p-0.5 hover:bg-brand/10"
                               aria-label={`حذف مهارة ${skill}`}
@@ -513,7 +534,9 @@ export default function PostJobPage() {
                         <input
                           id="skills"
                           value={skillInput}
-                          onChange={(event) => setSkillInput(event.target.value)}
+                          onChange={(event) =>
+                            setSkillInput(event.target.value)
+                          }
                           onKeyDown={handleSkillKeyDown}
                           className="min-w-0 flex-1 border-0 bg-transparent px-1 py-2 text-sm outline-none placeholder:text-slate-400"
                           placeholder="اكتب مهارة واضغط Enter"
@@ -552,13 +575,16 @@ export default function PostJobPage() {
               <div className="rounded-[1.5rem] border border-border bg-white p-5 shadow-sm shadow-slate-200/40">
                 <h2 className="font-extrabold">جاهز للنشر؟</h2>
                 <p className="mt-2 text-sm leading-6 text-muted">
-                  راجع المعلومات أولاً، ثم احفظ الإعلان أو انشره عندما يصبح جاهزاً.
+                  راجع المعلومات أولاً، ثم احفظ الإعلان أو انشره عندما يصبح
+                  جاهزاً.
                 </p>
 
                 <div className="my-5 space-y-3 border-y border-border py-5">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-muted">اكتمال الإعلان</span>
-                    <span className="font-extrabold text-accent-dark">{completion}٪</span>
+                    <span className="font-extrabold text-accent-dark">
+                      {completion}٪
+                    </span>
                   </div>
                   <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
                     <div
@@ -601,7 +627,8 @@ export default function PostJobPage() {
                   نصيحة سريعة
                 </div>
                 <p className="mt-2 text-xs leading-6 text-accent-dark/80">
-                  الإعلانات التي توضّح المسؤوليات والراتب تجذب طلبات أكثر ملاءمة.
+                  الإعلانات التي توضّح المسؤوليات والراتب تجذب طلبات أكثر
+                  ملاءمة.
                 </p>
               </div>
             </aside>
