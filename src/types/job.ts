@@ -16,6 +16,10 @@ export type Job = {
   postedAt: string;
   category: string;
   summary: string;
+  description?: string;
   responsibilities: string[];
+  requirements?: string[];
+  benefits?: string[];
+  skills?: string[];
   tags: string[];
 };
